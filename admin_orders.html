@@ -1,0 +1,231 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>QAVYRN Admin Dashboard</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            padding: 30px;
+            color: #222;
+        }
+
+        header {
+            background: #111;
+            color: white;
+            padding: 25px;
+            letter-spacing: 2px;
+        }
+
+        .summary {
+            background: #eae7e1;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+
+        .order {
+            background: white;
+            padding: 25px;
+            margin: 20px 0;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+
+        .order h2 {
+            color: #a17c58;
+        }
+
+        .order p {
+            line-height: 1.8;
+        }
+
+        .product {
+            background: #f5f5f5;
+            padding: 15px;
+            margin: 8px 0;
+            border-radius: 5px;
+            line-height: 1.7;
+        }
+
+        .total {
+            border-top: 1px solid #ddd;
+            padding-top: 15px;
+        }
+
+        .status-form {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f8f8f6;
+            border-radius: 8px;
+        }
+
+        .status-form label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .status-form select {
+            padding: 12px;
+            width: 100%;
+            max-width: 300px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .update-btn {
+            display: block;
+            margin-top: 12px;
+            padding: 12px 25px;
+            background: #111;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .update-btn:hover {
+            background: #a17c58;
+        }
+
+        .back-btn {
+            display: inline-block;
+            background: #111;
+            color: white;
+            padding: 12px 20px;
+            text-decoration: none;
+        }
+
+        .empty {
+            background: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        @media(max-width: 600px) {
+            body {
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>QAVYRN ADMIN DASHBOARD</h1>
+        <p>Customer Order Management</p>
+    </header>
+
+    <div class="summary">
+        <h2>Total Orders: {{ orders|length }}</h2>
+        <p>Manage your customer orders here.</p>
+    </div>
+
+    <a href="/" class="back-btn">Back to Website</a>
+
+    {% if orders %}
+
+        {% for order in orders %}
+
+        <div class="order">
+
+            <h2>Order #{{ order["id"] }}</h2>
+
+            <p>
+                <b>Customer:</b> {{ order["customer_name"] }}<br>
+                <b>Phone:</b> {{ order["phone"] }}<br>
+                <b>Address:</b> {{ order["address"] }}<br>
+                <b>Payment:</b> {{ order["payment_method"] }}<br>
+                <b>Date:</b> {{ order["order_date"] }}<br>
+                <b>Current Status:</b> {{ order["status"] }}
+            </p>
+
+            <h3>Ordered Products</h3>
+
+            {% for item in order["items"] %}
+
+            <div class="product">
+
+                <b>{{ item["name"] }}</b><br>
+
+                Quantity: {{ item["quantity"] }}<br>
+
+                Unit Price: ৳{{ item["price"] }}<br>
+
+                Subtotal:
+                ৳{{ item["price"] * item["quantity"] }}
+
+            </div>
+
+            {% endfor %}
+
+            <h2 class="total">
+                Total Amount: ৳{{ order["total"] }}
+            </h2>
+
+            <!-- UPDATE STATUS -->
+
+            <form
+                class="status-form"
+                action="{{ url_for('update_order_status', order_id=order['id']) }}"
+                method="POST"
+            >
+
+                <label>Update Order Status</label>
+
+                <select name="status" required>
+
+                    <option value="Pending"
+                        {% if order["status"] == "Pending" %}selected{% endif %}>
+                        Pending
+                    </option>
+
+                    <option value="Confirmed"
+                        {% if order["status"] == "Confirmed" %}selected{% endif %}>
+                        Confirmed
+                    </option>
+
+                    <option value="Delivered"
+                        {% if order["status"] == "Delivered" %}selected{% endif %}>
+                        Delivered
+                    </option>
+
+                    <option value="Cancelled"
+                        {% if order["status"] == "Cancelled" %}selected{% endif %}>
+                        Cancelled
+                    </option>
+
+                </select>
+
+                <button type="submit" class="update-btn">
+                    UPDATE STATUS
+                </button>
+
+            </form>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty">
+            <h2>No Orders Yet!</h2>
+            <p>Customer orders will appear here.</p>
+        </div>
+
+    {% endif %}
+
+</body>
+</html>
