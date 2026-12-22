@@ -311,7 +311,7 @@ def update_order_status(order_id):
     connection.commit()
     connection.close()
 
-    return redirect(url_for("admin_orders"))
+    return redirect(url_for("admin_orders"))# Initialize database
 
 # Initialize database
 init_db()
