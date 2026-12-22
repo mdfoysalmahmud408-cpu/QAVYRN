@@ -314,12 +314,8 @@ def update_order_status(order_id):
     return redirect(url_for("admin_orders"))
 
 
-# =================================
-# RUN APPLICATION
-# =================================
+# Initialize database on every server startup
+init_db()
 
 if __name__ == "__main__":
-
-    init_db()
-
     app.run(debug=True)
