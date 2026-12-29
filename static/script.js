@@ -140,3 +140,25 @@ async function placeOrder(event) {
 
 // Initial cart update
 updateCart();
+
+
+// Filter products by category
+function filterProducts(category, clickedButton) {
+    const productCards = document.querySelectorAll(".product-card");
+    const categoryButtons = document.querySelectorAll(".category-btn");
+    const noProductsMessage = document.getElementById("no-products-message");
+    let visibleCount = 0;
+
+    productCards.forEach(card => {
+        const matches = category === "All" || card.dataset.category === category;
+        card.style.display = matches ? "" : "none";
+        if (matches) visibleCount++;
+    });
+
+    categoryButtons.forEach(button => button.classList.remove("active"));
+    if (clickedButton) clickedButton.classList.add("active");
+
+    if (noProductsMessage) {
+        noProductsMessage.style.display = visibleCount === 0 ? "block" : "none";
+    }
+}
