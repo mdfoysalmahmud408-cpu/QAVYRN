@@ -380,3 +380,48 @@ footer p {
         font-size: 12px;
     }
 }
+
+
+/* PRODUCT CATEGORY FILTERS */
+.category-filters {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 0 auto 35px;
+}
+
+.category-btn {
+    border: 1px solid #d8d2ca;
+    background: #fff;
+    color: #222;
+    padding: 12px 20px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.25s ease;
+}
+
+.category-btn:hover,
+.category-btn.active {
+    background: #111;
+    color: #fff;
+    border-color: #111;
+}
+
+.no-products-message {
+    padding: 35px 10px;
+    color: #777;
+    font-size: 16px;
+}
+
+@media (max-width: 480px) {
+    .category-filters {
+        gap: 8px;
+    }
+
+    .category-btn {
+        padding: 10px 13px;
+        font-size: 12px;
+    }
+}
