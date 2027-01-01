@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>QAVYRN | Online Store</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v=5) }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v=6) }}">
 </head>
 <body>
     <header>
@@ -30,8 +30,9 @@
     </section>
 
     <section class="products-section" id="products">
-        <p class="tagline">OUR COLLECTION</p>
-        <h2>Featured Products</h2>
+        <p class="tagline">THE QAVYRN EDIT</p>
+        <h2>Explore Our Collection</h2>
+        <p class="collection-subtitle">Thoughtfully selected styles. Premium looks. Everyday confidence.</p>
         <div class="category-filters" aria-label="Filter products by category">
             <button class="category-btn active" type="button" data-category="All" onclick="filterProducts('All', this)">All Products</button>
             <button class="category-btn" type="button" data-category="Men" onclick="filterProducts('Men', this)">Men's Fashion</button>
@@ -91,6 +92,6 @@
         </div>
         <button class="close-btn" onclick="closeCart()">CONTINUE SHOPPING</button>
     </div>
-    <script src="{{ url_for('static', filename='script.js', v=5) }}"></script>
+    <script src="{{ url_for('static', filename='script.js', v=6) }}"></script>
 </body>
 </html>
