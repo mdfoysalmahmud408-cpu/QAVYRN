@@ -47,7 +47,7 @@
                     <p>{{ product.category }}</p>
                     <h3>{{ product.name }}</h3>
                     <h4>৳{{ product.price }}</h4>
-                    <button onclick="addToCart({{ product.id }}, {{ product.name|tojson }}, {{ product.price }})">ADD TO CART +</button>
+                    <button class="add-to-cart-btn" type="button" data-product-id="{{ product.id }}" data-product-name="{{ product.name }}" data-product-price="{{ product.price }}">ADD TO CART +</button>
                 </div>
             </div>
             {% endfor %}
@@ -91,6 +91,6 @@
         </div>
         <button class="close-btn" onclick="closeCart()">CONTINUE SHOPPING</button>
     </div>
-    <script src="{{ url_for('static', filename='script.js', v=3) }}"></script>
+    <script src="{{ url_for('static', filename='script.js', v=4) }}"></script>
 </body>
 </html>
