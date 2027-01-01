@@ -137,13 +137,13 @@ window.filterProducts = function (category, clickedButton) {
     let visibleCount = 0;
 
     productCards.forEach(card => {
-        const matches = category === "All" || card.dataset.category === category;
-        card.style.display = matches ? "" : "none";
+        const matches = category === "All" || (card.dataset.category || "").trim().toLowerCase() === category.trim().toLowerCase();
+        card.hidden = !matches;
         if (matches) visibleCount++;
     });
 
-    categoryButtons.forEach(button => button.classList.remove("active"));
-    if (clickedButton) clickedButton.classList.add("active");
+    categoryButtons.forEach(button => { button.classList.remove("active"); button.setAttribute("aria-pressed", "false"); });
+    if (clickedButton) { clickedButton.classList.add("active"); clickedButton.setAttribute("aria-pressed", "true"); }
 
     if (noProductsMessage) {
         noProductsMessage.style.display = visibleCount === 0 ? "block" : "none";
@@ -151,6 +151,11 @@ window.filterProducts = function (category, clickedButton) {
 };
 
 document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll(".category-btn").forEach(button => {
+        button.addEventListener("click", function () {
+            window.filterProducts(this.dataset.category, this);
+        });
+    });
     document.querySelectorAll(".add-to-cart-btn").forEach(button => {
         button.addEventListener("click", function () {
             window.addToCart(
@@ -161,4 +166,6 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     });
     window.updateCart();
+    const allButton = document.querySelector(".category-btn[data-category=\"All\"]");
+    if (allButton) window.filterProducts("All", allButton);
 });
