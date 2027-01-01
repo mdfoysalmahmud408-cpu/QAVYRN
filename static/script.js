@@ -1,85 +1,91 @@
-
 let cart = [];
 
-// Add product to cart
-function addToCart(id, name, price) {
-    const existingItem = cart.find(item => item.id === id);
+window.addToCart = function (id, name, price) {
+    try {
+        id = Number(id);
+        price = Number(price);
+        const existingItem = cart.find(item => item.id === id);
 
-    if (existingItem) {
-        existingItem.quantity++;
-    } else {
-        cart.push({
-            id: id,
-            name: name,
-            price: price,
-            quantity: 1
-        });
+        if (existingItem) {
+            existingItem.quantity += 1;
+        } else {
+            cart.push({ id, name: String(name), price, quantity: 1 });
+        }
+
+        window.updateCart();
+        alert(String(name) + " added to cart!");
+    } catch (error) {
+        console.error("Add to cart error:", error);
+        alert("Could not add this product. Please refresh the page and try again.");
     }
+};
 
-    updateCart();
-    alert(name + " added to cart!");
-}
-
-// Update cart
-function updateCart() {
+window.updateCart = function () {
     const cartItems = document.getElementById("cart-items");
     const totalElement = document.getElementById("total");
     const cartCount = document.getElementById("cart-count");
 
-    cartItems.innerHTML = "";
+    if (!cartItems || !totalElement || !cartCount) {
+        console.error("Cart elements are missing from the page.");
+        return;
+    }
 
+    cartItems.innerHTML = "";
     let total = 0;
     let count = 0;
 
     cart.forEach(item => {
         const itemTotal = item.price * item.quantity;
-
         total += itemTotal;
         count += item.quantity;
 
-        cartItems.innerHTML += `
-            <div class="cart-item">
-                <span>${item.name} × ${item.quantity}</span>
-                <span>৳${itemTotal}</span>
-                <button onclick="removeItem(${item.id})">
-                    Remove
-                </button>
-            </div>
-        `;
+        const row = document.createElement("div");
+        row.className = "cart-item";
+
+        const name = document.createElement("span");
+        name.textContent = item.name + " × " + item.quantity;
+
+        const amount = document.createElement("span");
+        amount.textContent = "৳" + itemTotal;
+
+        const removeButton = document.createElement("button");
+        removeButton.type = "button";
+        removeButton.textContent = "Remove";
+        removeButton.addEventListener("click", () => window.removeItem(item.id));
+
+        row.append(name, amount, removeButton);
+        cartItems.appendChild(row);
     });
 
     totalElement.textContent = total;
     cartCount.textContent = count;
-}
+};
 
-// Remove product
-function removeItem(id) {
-    cart = cart.filter(item => item.id !== id);
-    updateCart();
-}
+window.removeItem = function (id) {
+    cart = cart.filter(item => item.id !== Number(id));
+    window.updateCart();
+};
 
-// Open cart
-function showCart() {
-    document.getElementById("cart-box").style.display = "block";
-}
+window.showCart = function () {
+    const box = document.getElementById("cart-box");
+    if (box) box.style.display = "block";
+};
 
-// Close cart
-function closeCart() {
-    document.getElementById("cart-box").style.display = "none";
-}
+window.closeCart = function () {
+    const box = document.getElementById("cart-box");
+    if (box) box.style.display = "none";
+};
 
-// Show checkout form
-function checkout() {
+window.checkout = function () {
     if (cart.length === 0) {
         alert("Your cart is empty!");
         return;
     }
+    const form = document.getElementById("checkout-form");
+    if (form) form.style.display = "block";
+};
 
-    document.getElementById("checkout-form").style.display = "block";
-}
-
-// Place order
-async function placeOrder(event) {
+window.placeOrder = async function (event) {
     event.preventDefault();
 
     if (cart.length === 0) {
@@ -87,28 +93,20 @@ async function placeOrder(event) {
         return;
     }
 
-    const name = document.getElementById("customer-name").value.trim();
-    const phone = document.getElementById("customer-phone").value.trim();
-    const address = document.getElementById("customer-address").value.trim();
-    const payment = document.getElementById("payment-method").value;
-
     const orderData = {
-        name: name,
-        phone: phone,
-        address: address,
-        payment: payment,
+        name: document.getElementById("customer-name").value.trim(),
+        phone: document.getElementById("customer-phone").value.trim(),
+        address: document.getElementById("customer-address").value.trim(),
+        payment: document.getElementById("payment-method").value,
         cart: cart
     };
 
     try {
         const response = await fetch("/place-order", {
             method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
+            headers: { "Content-Type": "application/json" },
             body: JSON.stringify(orderData)
         });
-
         const result = await response.json();
 
         if (!response.ok || !result.success) {
@@ -116,34 +114,23 @@ async function placeOrder(event) {
             return;
         }
 
-        alert(
-            "ORDER SUCCESSFUL!\n\n" +
-            "Order ID: " + result.order_id + "\n" +
-            "Customer: " + name + "\n" +
-            "Total: ৳" + result.total + "\n\n" +
-            "Thank you for shopping with QAVYRN!"
-        );
+        alert("ORDER SUCCESSFUL!\n\nOrder ID: " + result.order_id +
+            "\nCustomer: " + orderData.name +
+            "\nTotal: ৳" + result.total +
+            "\n\nThank you for shopping with QAVYRN!");
 
         cart = [];
-        updateCart();
-
+        window.updateCart();
         document.querySelector("#checkout-form form").reset();
         document.getElementById("checkout-form").style.display = "none";
-
-        closeCart();
-
+        window.closeCart();
     } catch (error) {
+        console.error("Order error:", error);
         alert("Something went wrong. Please try again.");
-        console.error(error);
     }
-}
+};
 
-// Initial cart update
-updateCart();
-
-
-// Filter products by category
-function filterProducts(category, clickedButton) {
+window.filterProducts = function (category, clickedButton) {
     const productCards = document.querySelectorAll(".product-card");
     const categoryButtons = document.querySelectorAll(".category-btn");
     const noProductsMessage = document.getElementById("no-products-message");
@@ -161,4 +148,6 @@ function filterProducts(category, clickedButton) {
     if (noProductsMessage) {
         noProductsMessage.style.display = visibleCount === 0 ? "block" : "none";
     }
-}
+};
+
+document.addEventListener("DOMContentLoaded", window.updateCart);
