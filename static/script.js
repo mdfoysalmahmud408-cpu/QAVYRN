@@ -150,4 +150,15 @@ window.filterProducts = function (category, clickedButton) {
     }
 };
 
-document.addEventListener("DOMContentLoaded", window.updateCart);
+document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll(".add-to-cart-btn").forEach(button => {
+        button.addEventListener("click", function () {
+            window.addToCart(
+                this.dataset.productId,
+                this.dataset.productName,
+                this.dataset.productPrice
+            );
+        });
+    });
+    window.updateCart();
+});
