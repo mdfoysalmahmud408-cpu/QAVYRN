@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>QAVYRN | Online Store</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v=6) }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v=7) }}">
 </head>
 <body>
     <header>
@@ -20,12 +20,12 @@
     <section class="hero" id="home">
         <div class="hero-content">
             <p class="tagline">WELCOME TO QAVYRN</p>
-            <h2>Discover Your<br>Unique Style.</h2>
-            <p>Modern Fashion For Men & Women. Quality Products At Affordable Prices.</p>
+            <h2>Wear Your<br>Own Identity.</h2>
+            <p>Discover the QAVYRN look — modern fashion, timeless confidence.</p>
             <a href="#products" class="shop-btn">SHOP NOW →</a>
         </div>
         <div class="hero-image">
-            <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=900" alt="Fashion Collection">
+            <img src="{{ url_for('static', filename='model-photo.webp') }}" alt="QAVYRN fashion model">
         </div>
     </section>
 
@@ -92,6 +92,6 @@
         </div>
         <button class="close-btn" onclick="closeCart()">CONTINUE SHOPPING</button>
     </div>
-    <script src="{{ url_for('static', filename='script.js', v=6) }}"></script>
+    <script src="{{ url_for('static', filename='script.js', v=7) }}"></script>
 </body>
 </html>
