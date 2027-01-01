@@ -596,3 +596,21 @@ footer p { color: #aaa092; }
 /* Reliable category filtering */
 .product-card[hidden] { display: none !important; }
 .category-btn[aria-pressed="true"] { outline: 2px solid var(--qavy-gold, #c9a45c); outline-offset: 2px; }
+
+
+/* QAVYRN refined storefront layout */
+.hero { min-height: 510px; padding-top: 75px; padding-bottom: 75px; }
+.hero-image img { border: 1px solid #80663b; box-shadow: 18px 18px 0 #c9a45c18; }
+.products-section { padding-top: 85px; padding-bottom: 90px; }
+.collection-subtitle { color: #aaa092; margin: -18px auto 30px; font-size: 14px; }
+.product-container { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; }
+.product-card { border-radius: 8px; background: linear-gradient(145deg, #191714, #101010); }
+.product-card img { height: 245px; object-fit: cover; background: #17130e; display: block; }
+.product-info { padding: 18px; }
+.product-info h3 { min-height: 40px; line-height: 1.35; }
+.product-info h4 { font-size: 19px; }
+.product-info button { border-radius: 3px; letter-spacing: .8px; }
+.category-btn { border-radius: 3px; }
+@media (max-width: 1000px) { .product-container { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .product-container { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .product-card img { height: 190px; } .product-info { padding: 13px; } }
+@media (max-width: 420px) { .product-info h3 { font-size: 14px; } .product-card img { height: 165px; } }
